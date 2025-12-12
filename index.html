@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KAPE NI MICHAEL</title>
+<style>
+    :root{
+        --bg1:#fff7e9;
+        --accent:#7b4a28;
+        --muted:#d8c7a6;
+        --glass: rgba(255,255,255,0.6);
+        --card-grad: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,240,0.8));
+    }
+    *{box-sizing:border-box}
+    body{
+        margin:0;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        background:
+            radial-gradient(800px 400px at 10% 10%, #ffefd9 0%, transparent 20%),
+            radial-gradient(600px 300px at 95% 90%, #fff2e6 0%, transparent 18%),
+            var(--bg1);
+        color: #3b2b26;
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+        min-height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:20px;
+    }
+
+    .container{
+        width:100%;
+        max-width:420px;
+        position:relative;
+    }
+
+    h1,h2,h3{margin:8px 0; text-align:center}
+    .screen{
+        display:none;
+        padding:18px;
+    }
+
+    /* Floating card shared style */
+    .card{
+        background:var(--card-grad);
+        border-radius:16px;
+        padding:12px;
+        margin:12px 0;
+        box-shadow: 0 8px 20px rgba(80,45,20,0.12), inset 0 1px 0 rgba(255,255,255,0.6);
+        border:1px solid rgba(120,80,50,0.06);
+        transition: transform .28s ease, box-shadow .28s ease;
+        animation: floatY 6s ease-in-out infinite;
+    }
+    .card:hover{ transform: translateY(-8px) scale(1.01); box-shadow: 0 18px 40px rgba(80,45,20,0.18); }
+
+    @keyframes floatY{
+        0%{ transform:translateY(0) }
+        50%{ transform:translateY(-6px) }
+        100%{ transform:translateY(0) }
+    }
+
+    /* Inputs / buttons */
+    input, button, .search{
+        width:100%;
+        padding:12px 14px;
+        border-radius:12px;
+        border:1px solid var(--muted);
+        background: rgba(255,255,255,0.85);
+        font-size:15px;
+        outline:none;
+    }
+    .row{display:flex; gap:10px;}
+    .row > *{flex:1}
+
+    button{
+        background: linear-gradient(180deg, var(--accent), #4a2414);
+        color:#fff;
+        border:none;
+        cursor:pointer;
+        box-shadow:0 6px 18px rgba(96,56,28,0.18);
+    }
+    button.ghost{
+        background:transparent;
+        color:var(--accent);
+        border:1px solid rgba(120,80,50,0.12);
+    }
+
+    /* Header / icon */
+    .brand{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:10px;
+        margin-bottom:6px;
+    }
+    .logo{
+        width:64px;height:64px;border-radius:16px;
+        display:flex;align-items:center;justify-content:center;
+        font-size:34px;
+        background: linear-gradient(135deg,#ffd8b8,#ffeedd);
+        box-shadow:0 8px 20px rgba(120,70,30,0.12);
+    }
+
+    .featured{display:flex;flex-direction:column; gap:10px;}
+    .menu-item, .cart-item{
+        display:flex;justify-content:space-between;align-items:center;
+        gap:12px;
+    }
+    .meta{ font-size:13px;color:#6b5146;}
+
+    /* Floating nav */
+    .nav{
+        position:fixed;
+        left:50%;
+        transform:translateX(-50%);
+        bottom:18px;
+        width:calc(100% - 40px);
+        max-width:420px;
+        display:flex;
+        gap:10px;
+    }
+    .nav button{
+        flex:1;
+        border-radius:14px;
+        padding:12px;
+        display:flex;
+        gap:8px;
+        align-items:center;
+        justify-content:center;
+        background:rgba(255,255,255,0.9);
+        color:var(--accent);
+        font-weight:600;
+        border:1px solid rgba(120,80,50,0.06);
+        box-shadow:0 6px 18px rgba(80,45,20,0.06);
+        cursor:pointer;
+    }
+    .nav button.active{ background:linear-gradient(180deg,#7b4a28,#6a3620); color:#fff; }
+
+    /* small helpers */
+    .muted{ color:#7a5b48; font-size:13px }
+    .center{ text-align:center }
+
+    /* responsive tweaks */
+    @media (max-width:420px){
+        .logo{ width:56px;height:56px }
+        .nav{ bottom:12px; padding:0 6px; }
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Splash -->
+        <div id="splash" class="screen" style="display:block;">
+            <div class="card center">
+                <div class="brand">
+                    <div class="logo">☕</div>
+                    <div>
+                        <h1 style="margin:0">KAPE NI MICHAEL</h1>
+                        <div class="muted">A small cozy experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login -->
+        <div id="login" class="screen">
+            <div class="card">
+                <h2 style="margin-top:6px">Welcome back</h2>
+                <input id="email" type="email" placeholder="Email address" />
+                <input id="password" type="password" placeholder="Password" />
+                <div class="row">
+                    <button id="loginBtn">Log in</button>
+                    <button class="ghost" id="guestBtn">Continue as guest</button>
+                </div>
+                <div class="muted center" style="margin-top:8px">No account? Sign up inside the app</div>
+            </div>
+        </div>
+
+        <!-- Home -->
+        <div id="home" class="screen">
+            <div class="card">
+                <div class="brand">
+                    <div class="logo">☕</div>
+                    <div>
+                        <h2 style="margin:0">Good day —</h2>
+                        <div class="muted" id="greeting">Discover today's favorites</div>
+                    </div>
+                </div>
+
+                <input id="search" class="search" placeholder="Search menu (latte, espresso...)" />
+                <div style="height:12px"></div>
+
+                <h3 style="margin:6px 0">Featured</h3>
+                <div class="featured" id="featuredList">
+                    <!-- featured items injected -->
+                </div>
+
+                <div style="height:8px"></div>
+                <div class="muted center">Tap an item to view details. Use the bottom nav to switch screens.</div>
+            </div>
+        </div>
+
+        <!-- Menu -->
+        <div id="menu" class="screen">
+            <div class="card">
+                <h2 style="margin-top:0">Menu</h2>
+                <div id="menuList">
+                    <!-- menu items injected -->
+                </div>
+                <div style="height:8px"></div>
+                <button onclick="showCart()">View cart</button>
+            </div>
+        </div>
+
+        <!-- Item -->
+        <div id="item" class="screen">
+            <div class="card">
+                <div style="display:flex;gap:12px;align-items:center">
+                    <div style="font-size:42px">☕</div>
+                    <div>
+                        <h2 id="itemName" style="margin:0">Item</h2>
+                        <div class="meta" id="itemPrice">₱0.00 • 12oz</div>
+                    </div>
+                </div>
+                <div style="height:10px"></div>
+                <div class="muted" id="itemDesc">Description of the beverage will appear here.</div>
+                <div style="height:12px"></div>
+                <div class="row">
+                    <select id="size">
+                        <option value="small">Small — 10oz</option>
+                        <option value="medium" selected>Medium — 12oz</option>
+                        <option value="large">Large — 16oz</option>
+                    </select>
+                    <input id="qty" type="number" min="1" value="1" style="max-width:100px;" />
+                </div>
+                <div style="height:12px"></div>
+                <button id="addToCartBtn">Add to cart</button>
+            </div>
+        </div>
+
+        <!-- Cart -->
+        <div id="cart" class="screen">
+            <div class="card">
+                <h2 style="margin-top:0">Your Cart</h2>
+                <div id="cartList">
+                    <!-- cart items -->
+                </div>
+                <div style="height:8px"></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                    <div class="muted">Subtotal</div>
+                    <div id="subtotal">₱0.00</div>
+                </div>
+                <button onclick="showPayment()" id="checkoutBtn">Checkout</button>
+            </div>
+        </div>
+
+        <!-- Payment -->
+        <div id="payment" class="screen">
+            <div class="card">
+                <h2 style="margin-top:0">Payment</h2>
+                <div class="muted">Total</div>
+                <div style="font-size:20px;font-weight:700;margin:8px 0" id="payTotal">₱0.00</div>
+                <input id="card" placeholder="Card number" />
+                <div class="row">
+                    <input id="exp" placeholder="MM/YY" />
+                    <input id="cvv" placeholder="CVV" />
+                </div>
+                <div style="height:10px"></div>
+                <button id="payBtn">Pay now</button>
+            </div>
+        </div>
+
+        <!-- Confirmation -->
+        <div id="confirm" class="screen">
+            <div class="card center">
+                <div style="font-size:48px">✔</div>
+                <h2 style="margin:6px 0">Order Confirmed</h2>
+                <div class="muted">Thanks! We'll prepare your order — pick up in 10–15 minutes.</div>
+                <div style="height:12px"></div>
+                <button onclick="finishOrder()">Done</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Floating bottom nav -->
+    <div class="nav" role="navigation">
+        <button id="navHome" class="active" onclick="showHome(); setActiveNav('navHome')">Home</button>
+        <button id="navMenu" onclick="showMenu(); setActiveNav('navMenu')">Menu</button>
+        <button id="navCart" onclick="showCart(); setActiveNav('navCart')">Cart</button>
+    </div>
+
+<script>
+    // Data
+    const menuItems = [
+        { id: 'latte', name:'original', price:3.50, desc:'Smooth espresso with creamy steamed milk' },
+        { id: 'capp', name:'kopiko', price:3.50, desc:'Bold espresso with foamed milk' },
+        { id: 'espresso', name:'Greatest white', price:2.50, desc:'Pure concentrated coffee' },
+        { id: 'americano', name:'indiano', price:3.00, desc:'Espresso diluted with hot water' },
+        { id: 'mocha', name:'milo', price:4.00, desc:'Chocolatey espresso with milk' }
+    ];
+
+    let cart = [];
+
+    // Helpers
+    function format(n){ return '₱' + n.toFixed(2); }
+    function byId(id){ return document.getElementById(id); }
+
+    // Screen control
+    function hideAll(){ document.querySelectorAll('.screen').forEach(s => s.style.display='none'); }
+    function showHome(){
+        hideAll(); byId('home').style.display='block';
+        byId('greeting').textContent = 'Discover today\'s favorites';
+        setActiveNav('navHome');
+    }
+    function showMenu(){
+        hideAll(); byId('menu').style.display='block';
+        renderMenu();
+        setActiveNav('navMenu');
+    }
+    function showItem(id){
+        hideAll(); byId('item').style.display='block';
+        const item = menuItems.find(x=>x.id===id) || menuItems[0];
+        byId('itemName').textContent = item.name;
+        byId('itemPrice').textContent = format(item.price) + ' • 12oz';
+        byId('itemDesc').textContent = item.desc;
+        byId('addToCartBtn').dataset.itemId = item.id;
+    }
+    function showCart(){
+        hideAll(); byId('cart').style.display='block';
+        renderCart();
+        setActiveNav('navCart');
+    }
+    function showPayment(){
+        if(cart.length===0){ alert('Your cart is empty.'); return; }
+        hideAll(); byId('payment').style.display='block';
+        const total = cart.reduce((s,i)=>s + i.price * i.qty, 0);
+        byId('payTotal').textContent = format(total);
+    }
+    function showConfirm(){ hideAll(); byId('confirm').style.display='block'; }
+
+    function setActiveNav(id){
+        document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+        const el = byId(id); if(el) el.classList.add('active');
+    }
+
+    // Renderers
+    function renderMenu(filter=''){
+        const wrap = byId('menuList');
+        wrap.innerHTML = '';
+        const list = menuItems.filter(i => i.name.toLowerCase().includes(filter.toLowerCase()));
+        list.forEach(it=>{
+            const div = document.createElement('div');
+            div.className = 'card menu-item';
+            div.innerHTML = `
+                <div style="display:flex;gap:10px;align-items:center">
+                    <div style="font-size:24px">☕</div>
+                    <div>
+                        <div style="font-weight:700">${it.name}</div>
+                        <div class="muted">${it.desc}</div>
+                    </div>
+                </div>
+                <div style="text-align:right">
+                    <div style="font-weight:700">${format(it.price)}</div>
+                    <div style="height:8px"></div>
+                    <button class="ghost" style="padding:6px 8px;border-radius:10px" data-id="${it.id}">View</button>
+                </div>
+            `;
+            wrap.appendChild(div);
+            div.querySelector('button').addEventListener('click', ()=> showItem(it.id));
+        });
+        if(list.length===0) wrap.innerHTML = '<div class="muted center">No items matched.</div>';
+    }
+
+    function renderFeatured(){
+        const wrap = byId('featuredList');
+        wrap.innerHTML = '';
+        const featured = menuItems.slice(0,3);
+        featured.forEach(it=>{
+            const el = document.createElement('div');
+            el.className = 'card item-box';
+            el.style.display='flex';
+            el.style.justifyContent='space-between';
+            el.style.alignItems='center';
+            el.innerHTML = `<div style="display:flex;gap:12px;align-items:center"><div style="font-size:28px">☕</div><div><div style="font-weight:700">${it.name}</div><div class="muted">${it.desc}</div></div></div><div style="text-align:right"><div style="font-weight:700">${format(it.price)}</div><div style="height:6px"></div><button class="ghost" data-id="${it.id}">View</button></div>`;
+            wrap.appendChild(el);
+            el.querySelector('button').addEventListener('click', ()=> showItem(it.id));
+        });
+    }
+
+    function renderCart(){
+        const wrap = byId('cartList');
+        wrap.innerHTML = '';
+        if(cart.length===0){
+            wrap.innerHTML = '<div class="muted center">Your cart is empty.</div>';
+            byId('subtotal').textContent = format(0);
+            byId('checkoutBtn').disabled = true;
+            return;
+        }
+        byId('checkoutBtn').disabled = false;
+        cart.forEach((c, idx) => {
+            const div = document.createElement('div');
+            div.className = 'card cart-item';
+            div.innerHTML = `<div style="display:flex;gap:12px;align-items:center"><div style="font-size:22px">☕</div><div><div style="font-weight:700">${c.name}</div><div class="muted">${c.size}</div></div></div>
+                <div style="text-align:right">
+                    <div style="font-weight:700">${format(c.price * c.qty)}</div>
+                    <div style="height:6px"></div>
+                    <div class="row" style="gap:6px">
+                        <button class="ghost" data-act="dec" style="padding:6px 8px;border-radius:8px" data-idx="${idx}">-</button>
+                        <div style="min-width:26px;text-align:center">${c.qty}</div>
+                        <button class="ghost" data-act="inc" style="padding:6px 8px;border-radius:8px" data-idx="${idx}">+</button>
+                        <button class="ghost" data-act="rm" style="padding:6px 8px;border-radius:8px" data-idx="${idx}">Remove</button>
+                    </div>
+                </div>`;
+            wrap.appendChild(div);
+            div.querySelectorAll('button[data-act]').forEach(btn=>{
+                btn.addEventListener('click', (e)=>{
+                    const act = btn.dataset.act, i = Number(btn.dataset.idx);
+                    if(act==='inc'){ cart[i].qty++; }
+                    if(act==='dec'){ cart[i].qty = Math.max(1, cart[i].qty - 1); }
+                    if(act==='rm'){ cart.splice(i,1); }
+                    renderCart();
+                });
+            });
+        });
+        const subtotal = cart.reduce((s,i)=>s + i.price * i.qty, 0);
+        byId('subtotal').textContent = format(subtotal);
+    }
+
+    // Add to cart (from item screen)
+    byId('addToCartBtn').addEventListener('click', ()=>{
+        const id = byId('addToCartBtn').dataset.itemId;
+        const size = byId('size').value;
+        const qty = Math.max(1, Number(byId('qty').value || 1));
+        const base = menuItems.find(m => m.id === id) || menuItems[0];
+        const priceAdjust = size === 'small' ? -0.5 : size === 'large' ? 0.7 : 0;
+        const price = Math.max(0.5, base.price + priceAdjust);
+        cart.push({ id: base.id, name: base.name, price, qty, size });
+        alert(`${base.name} added to cart (${qty} x ${size})`);
+        showCart();
+    });
+
+    // Payment
+    byId('payBtn').addEventListener('click', ()=>{
+        if(cart.length===0) return alert('Cart is empty');
+        // minimal validation
+        if(!byId('card').value || !byId('exp').value || !byId('cvv').value){
+            return alert('Please complete payment details (demo).');
+        }
+        // pretend to process
+        setTimeout(()=> {
+            cart = [];
+            showConfirm();
+        }, 700);
+    });
+
+    function finishOrder(){
+        showHome();
+    }
+
+    // Login flow (simple)
+    byId('loginBtn').addEventListener('click', ()=>{
+        const em = byId('email').value.trim();
+        const pw = byId('password').value.trim();
+        if(!em || !pw) return alert('Enter email and password (demo).');
+        // proceed
+        showHome();
+    });
+    byId('guestBtn').addEventListener('click', ()=> showHome());
+
+    // Search binding
+    byId('search').addEventListener('input', (e)=>{
+        const q = e.target.value.trim();
+        if(document.getElementById('menu').style.display !== 'block'){
+            showMenu();
+        }
+        renderMenu(q);
+    });
+
+    // small utilities
+    function init(){
+        // Show splash then login
+        setTimeout(()=> {
+            hideAll(); byId('login').style.display='block';
+        }, 1200);
+
+        renderFeatured();
+        renderMenu();
+    }
+
+    // expose some functions to nav
+    window.showHome = showHome;
+    window.showMenu = showMenu;
+    window.showItem = showItem;
+    window.showCart = showCart;
+    window.showPayment = showPayment;
+    window.showConfirm = showConfirm;
+
+    init();
+</script>
+</body>
+</html>
